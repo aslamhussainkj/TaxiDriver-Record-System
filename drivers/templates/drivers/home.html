@@ -1,0 +1,193 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaxiFlow | Driver Management</title>
+    <link rel="stylesheet" href="{% static 'drivers/style.css' %}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">T</div>
+            <div>
+                <h2>TaxiFlow</h2>
+                <span>FLEET MANAGEMENT</span>
+            </div>
+        </div>
+
+        <div class="menu-label">MAIN MENU</div>
+
+        <nav class="navigation">
+            <a href="/" class="nav-link active">
+                <span class="nav-icon">⌂</span>
+                Dashboard
+            </a>
+
+            <a href="/drivers/" class="nav-link">
+                <span class="nav-icon">▤</span>
+                All Drivers
+            </a>
+
+            <a href="/drivers/add/" class="nav-link">
+                <span class="nav-icon">＋</span>
+                Add New Driver
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="support-card">
+                <div class="support-icon">✦</div>
+                <h3>Manage your fleet</h3>
+                <p>Keep all your driver records organised in one place.</p>
+            </div>
+
+            <div class="sidebar-footer">
+                <div class="avatar">A</div>
+                <div>
+                    <strong>Administrator</strong>
+                    <span>System Manager</span>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <span class="breadcrumb">Workspace / Dashboard</span>
+                <h1>Dashboard</h1>
+            </div>
+
+            <div class="topbar-right">
+                <div class="status">
+                    <span class="status-dot"></span>
+                    System Online
+                </div>
+                <div class="top-avatar">A</div>
+            </div>
+        </header>
+
+        <section class="welcome-section">
+            <div>
+                <span class="welcome-tag">WELCOME TO TAXIFLOW</span>
+                <h2>Manage your drivers.<br>
+                    <span>Drive your business forward.</span>
+                </h2>
+                <p>
+                    A centralised platform to manage, organise and maintain
+                    your taxi service driver records efficiently.
+                </p>
+
+                <div class="welcome-actions">
+                    <a href="/drivers/add/" class="btn-primary">
+                        + Add New Driver
+                    </a>
+                    <a href="/drivers/" class="btn-secondary">
+                        View All Drivers →
+                    </a>
+                </div>
+            </div>
+
+            <div class="welcome-illustration">
+                <div class="illustration-circle">
+                    <div class="car-icon">🚕</div>
+                </div>
+                <span class="floating-card">Your fleet, organised.</span>
+            </div>
+        </section>
+
+        <!-- STATISTICS -->
+        <section class="section-heading">
+            <div>
+                <h2>Overview</h2>
+                <p>Here's what's happening with your fleet.</p>
+            </div>
+        </section>
+
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <div class="stat-icon blue">♙</div>
+                    <span class="stat-label">DRIVER MANAGEMENT</span>
+                </div>
+                <h3>All Drivers</h3>
+                <p>Manage your registered drivers</p>
+                <a href="/drivers/">Explore records →</a>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <div class="stat-icon green">＋</div>
+                    <span class="stat-label">REGISTRATION</span>
+                </div>
+                <h3>Add Driver</h3>
+                <p>Register a new taxi driver</p>
+                <a href="/drivers/add/">Create record →</a>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <div class="stat-icon purple">▣</div>
+                    <span class="stat-label">RECORD SYSTEM</span>
+                </div>
+                <h3>Driver Records</h3>
+                <p>Keep information updated</p>
+                <a href="/drivers/">Manage records →</a>
+            </div>
+
+        </section>
+
+        <!-- QUICK ACCESS -->
+        <section class="quick-section">
+            <div class="section-heading">
+                <div>
+                    <h2>Quick Actions</h2>
+                    <p>Get started with your driver management.</p>
+                </div>
+            </div>
+
+            <div class="quick-grid">
+                <a href="/drivers/add/" class="quick-card">
+                    <div class="quick-icon">＋</div>
+                    <div>
+                        <h3>Register a Driver</h3>
+                        <p>Add a new driver to your database.</p>
+                    </div>
+                    <span class="arrow">→</span>
+                </a>
+
+                <a href="/drivers/" class="quick-card">
+                    <div class="quick-icon second">▤</div>
+                    <div>
+                        <h3>View Driver Records</h3>
+                        <p>Access and manage existing records.</p>
+                    </div>
+                    <span class="arrow">→</span>
+                </a>
+            </div>
+        </section>
+
+        <footer>
+            <span>© 2026 ZIUKE INFOTECH (OPC) PRIVATE LIMITED</span>
+            <span>TaxiFlow Driver Management System</span>
+        </footer>
+
+    </main>
+</div>
+
+</body>
+</html>
