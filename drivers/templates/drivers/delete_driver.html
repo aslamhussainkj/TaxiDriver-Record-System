@@ -1,0 +1,53 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delete Driver | TaxiFlow</title>
+    <link rel="stylesheet" href="{% static 'drivers/style.css' %}">
+</head>
+
+<body>
+
+<div class="delete-page">
+
+    <div class="delete-card">
+
+        <div class="delete-icon">!</div>
+
+        <p class="delete-eyebrow">DRIVER MANAGEMENT</p>
+
+        <h1>Delete Driver?</h1>
+
+        <p class="delete-description">
+            Are you sure you want to permanently delete this driver?
+            This action cannot be undone.
+        </p>
+
+        <div class="delete-driver-details">
+            <strong>{{ driver.name }}</strong>
+            <span>Licence: {{ driver.licence_number }}</span>
+            <span>Vehicle: {{ driver.vehicle_number }}</span>
+        </div>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <button type="submit" class="confirm-delete-btn">
+                Yes, Delete Driver
+            </button>
+        </form>
+
+        <a href="{% url 'driver_list' %}" class="cancel-delete-btn">
+            Cancel — Go Back
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

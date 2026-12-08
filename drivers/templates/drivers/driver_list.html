@@ -1,0 +1,119 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Drivers | TaxiFlow</title>
+    <link rel="stylesheet" href="{% static 'drivers/style.css' %}">
+</head>
+
+<body>
+
+<div class="drivers-page">
+
+    <div class="drivers-container">
+
+        <div class="drivers-topbar">
+            <a href="{% url 'home' %}" class="back-link">← Dashboard</a>
+            <span class="system-label">TAXIFLOW MANAGEMENT</span>
+        </div>
+
+        <div class="drivers-heading">
+            <div>
+                <p class="eyebrow">DRIVER MANAGEMENT</p>
+                <h1>All Drivers</h1>
+                <p>View and manage all registered drivers in your system.</p>
+            </div>
+
+            <a href="{% url 'add_driver' %}" class="add-driver-link">
+                + Add New Driver
+            </a>
+        </div>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="form-message">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+
+        <div class="drivers-summary">
+            <div>
+                <span class="summary-label">TOTAL REGISTERED DRIVERS</span>
+                <h2>{{ drivers|length }}</h2>
+            </div>
+            <span class="summary-icon">♙</span>
+        </div>
+
+        <div class="drivers-table-card">
+
+            <div class="table-heading">
+                <h2>Driver Records</h2>
+                <span>All registered records</span>
+            </div>
+
+            <div class="table-responsive">
+                <table class="drivers-table">
+                    <thead>
+                        <tr>
+                            <th>SL. NO.</th>
+                            <th>DRIVER NAME</th>
+                            <th>LICENCE NUMBER</th>
+                            <th>VEHICLE NUMBER</th>
+                            <th>PHONE NUMBER</th>
+                            <th>ACTIONS</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for driver in drivers %}
+                        <tr>
+                            <td>{{ forloop.counter }}</td>
+                            <td class="driver-name">{{ driver.name }}</td>
+                            <td>{{ driver.licence_number }}</td>
+                            <td>{{ driver.vehicle_number }}</td>
+                            <td>{{ driver.phone }}</td>
+                            <td>
+                                
+                                <div class="action-links">
+                                    <a href="{% url 'edit_driver' driver.id %}" class="edit-action">
+                                        Edit
+                                    </a>
+
+                                    <a href="{% url 'delete_driver' driver.id %}" class="delete-action">
+                                        Delete
+                                    </a>
+                                </div>
+
+                            </td>
+                        </tr>
+
+                        {% empty %}
+                        <tr>
+                            <td colspan="6" class="empty-records">
+                                <div class="empty-icon">♙</div>
+                                <h3>No Drivers Found</h3>
+                                <p>You haven't registered any drivers yet.</p>
+                                <a href="{% url 'add_driver' %}" class="add-driver-link">
+                                    Add Your First Driver
+                                </a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+
+        <footer class="drivers-footer">
+            © 2026 ZIUKE INFOTECH (OPC) PRIVATE LIMITED
+        </footer>
+
+    </div>
+
+</div>
+
+</body>
+</html>

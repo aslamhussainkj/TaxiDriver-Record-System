@@ -1,0 +1,134 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Driver | TaxiFlow</title>
+    <link rel="stylesheet" href="{% static 'drivers/style.css' %}">
+</head>
+
+<body>
+
+<div class="add-driver-page">
+
+    <div class="add-driver-card">
+
+        <a href="{% url 'driver_list' %}" class="back-link">
+            ← Back to Drivers
+        </a>
+
+        <div class="form-heading">
+
+            <span class="form-icon">✎</span>
+
+            <p class="eyebrow">DRIVER MANAGEMENT</p>
+
+            <h1>Edit Driver Details</h1>
+
+            <p>Update the driver's information below.</p>
+
+        </div>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="form-message">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+
+        <form method="POST" id="editDriverForm">
+
+            {% csrf_token %}
+
+            <div class="form-group">
+                <label for="name">Driver Name</label>
+
+                <input
+                    type="text"
+                    id="name"
+                    name="name"
+                    value="{{ driver.name }}"
+                    placeholder="Enter full name"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="licence_number">Driving Licence Number</label>
+
+                <input
+                    type="text"
+                    id="licence_number"
+                    name="licence_number"
+                    value="{{ driver.licence_number }}"
+                    placeholder="Enter licence number"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="vehicle_number">Vehicle Registration Number</label>
+
+                <input
+                    type="text"
+                    id="vehicle_number"
+                    name="vehicle_number"
+                    value="{{ driver.vehicle_number }}"
+                    placeholder="Enter vehicle number"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="phone">Phone Number</label>
+
+                <input
+                    type="tel"
+                    id="phone"
+                    name="phone"
+                    value="{{ driver.phone }}"
+                    placeholder="Enter phone number"
+                    required
+                >
+            </div>
+
+            <button type="submit" class="submit-driver-btn">
+                Update Driver Details →
+            </button>
+
+        </form>
+
+        <p class="form-footer">
+            TaxiFlow · Driver Record Management System
+        </p>
+
+    </div>
+
+</div>
+
+<script>
+    document.getElementById('editDriverForm').addEventListener('submit', function(event) {
+
+        const fields = this.querySelectorAll('input');
+
+        for (let field of fields) {
+
+            if (field.value.trim() === '') {
+
+                event.preventDefault();
+
+                alert('Please fill in all the fields.');
+
+                field.focus();
+
+                return;
+            }
+        }
+
+    });
+</script>
+
+</body>
+</html>
