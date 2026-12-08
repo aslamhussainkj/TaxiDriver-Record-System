@@ -1,0 +1,83 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add New Driver | TaxiFlow</title>
+    <link rel="stylesheet" href="{% static 'drivers/style.css' %}">
+</head>
+
+<body>
+    <div class="add-driver-page">
+        <div class="add-driver-card">
+
+            <a href="{% url 'home' %}" class="back-link">← Back to Dashboard</a>
+
+            <div class="form-heading">
+                <span class="form-icon">＋</span>
+                <p class="eyebrow">DRIVER MANAGEMENT</p>
+                <h1>Add New Driver</h1>
+                <p>Enter the driver's details below to register them in the system.</p>
+            </div>
+
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="form-message">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+
+            <form method="POST" id="driverForm">
+                {% csrf_token %}
+
+                <div class="form-group">
+                    <label for="name">Driver Name</label>
+                    <input type="text" id="name" name="name"
+                           placeholder="Enter full name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="licence_number">Driving Licence Number</label>
+                    <input type="text" id="licence_number" name="licence_number"
+                           placeholder="Enter licence number" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="vehicle_number">Vehicle Registration Number</label>
+                    <input type="text" id="vehicle_number" name="vehicle_number"
+                           placeholder="e.g. KL 08 AB 1234" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" name="phone"
+                           placeholder="Enter phone number" required>
+                </div>
+
+                <button type="submit" class="submit-driver-btn">
+                    Save Driver <span>→</span>
+                </button>
+            </form>
+
+            <p class="form-footer">TaxiFlow · Driver Record Management System</p>
+
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('driverForm').addEventListener('submit', function(event) {
+            const fields = this.querySelectorAll('input');
+
+            for (let field of fields) {
+                if (field.value.trim() === '') {
+                    event.preventDefault();
+                    alert('Please fill in all the fields before submitting.');
+                    field.focus();
+                    return;
+                }
+            }
+        });
+    </script>
+</body>
+</html>
